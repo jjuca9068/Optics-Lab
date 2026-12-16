@@ -31,7 +31,7 @@ I'm a tiny bit embarrassed to show my first prototype, but I must in the name of
 
 | Thorlabs MTS Series Stage Reference |
 | :---: |
-| ![Thorlabs MTS Stage Diagram](./Thorlabs_MTS_Diagram.png) |
+| ![Thorlabs MTS Stage Diagram](./Thorlabs_MTS_Diagram.jpg) |
 | *Dimension reference from Thorlabs MTS Series brushed DC motorized translational stages* |
 
 ---
