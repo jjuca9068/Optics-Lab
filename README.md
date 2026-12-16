@@ -29,10 +29,10 @@ I'm a tiny bit embarrassed to show my first prototype, but I must in the name of
 
 > **Note:** Having just a block in place made it a lot easier to figure out what I needed from it to be an efficient mount—such as mounting holes to keep it in place, two holes so I only needed to create one prototype for both opposing sides, and a flat top for the fiber holding apparatus.
 
-| Thorlabs MTS Series Stage Reference |
-| :---: |
-| ![Thorlabs MTS Stage Diagram](./Thorlabs_MTS_Diagram.jpg) |
-| *Dimension reference from Thorlabs MTS Series brushed DC motorized translational stages* |
+| Initial Block Prototype | Thorlabs MTS Series Stage Reference |
+| :---: | :---: |
+| ![Actuator Support Mod2](./Actuator_Support_Mod2.png) | ![Thorlabs MTS Stage Diagram](./Thorlabs_MTS_Diagram.png) |
+| *First block prototype (`Actuator_Support_Mod2.3mf`)* | *Dimension reference from Thorlabs MTS Series brushed DC motorized translational stages* |
 
 ---
 
