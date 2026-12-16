@@ -17,7 +17,7 @@
 
 ### 1.2 Design Logic & Prototyping Approach
 - **Universal Dual-Hole Pattern:** Added symmetric mounting holes to the base plate so a single part design works on both the left and right sides of the setup, avoiding the need for two separate models.
-- **Prototyping Strategy:** Used 3D-printed PETG and PLA to quickly test fit and clearance before making the final parts.
+- **Prototyping Strategy:** Used 3D-printed PLA to quickly test fit and clearance before making the final parts.
 - **Thermal Considerations:** Set clearance distances away from the flame so the mounts do not overheat or sag during fiber drawing runs.
 
 ---
@@ -31,7 +31,7 @@ I'm a tiny bit embarrassed to show my first prototype, but I must in the name of
 
 | Initial Block Prototype | Thorlabs MTS Series Stage Reference |
 | :---: | :---: |
-| ![Actuator Support Mod2](./Actuator_Support_Mod2.png) | ![Thorlabs MTS Stage Diagram](./Thorlabs_MTS_Diagram.png) |
+| ![Actuator Support Mod2](./Actuator_Support_Mod2.png) | ![Thorlabs MTS Stage Diagram](./Thorlabs_MTS_Diagram.jpg) |
 | *First block prototype (`Actuator_Support_Mod2.3mf`)* | *Dimension reference from Thorlabs MTS Series brushed DC motorized translational stages* |
 
 ---
@@ -54,7 +54,7 @@ Testing the upper bracket fit and checking stage movement clearance.
 | ![Top V1](Top-V1.jpeg) | ![Failed Side View](Base-Top-Failed-SideView.jpeg) |
 | *First top bracket geometry* | *Side view clearance check* |
 
-- **Key Finding:** The clearance check passed, but the lid-to-base geometry did not line up. Adjustments were made to side offsets and hole counterbores for the next revision.
+- **Finding:** The clearance check passed, but the lid-to-base geometry did not line up. Adjustments were made to side offsets and hole counterbores for the next revision.
 
 ---
 
@@ -120,7 +120,7 @@ The application uses an asynchronous HTTP API layer linking the browser dashboar
 | System Logic & Software Flow |
 | :---: |
 | ![User Interface Logic Map](./UI_Logic_Map.png) |
-| *Frontend-to-backend communication architecture via HTTP GET/POST requests* |
+| *Frontend to backend communication architecture via HTTP GET/POST requests* |
 
 #### Technical Stack Breakdown:
 - **Front End:** HTML, CSS, JavaScript (Fetch API for asynchronous `GET`/`POST` requests, responsive canvas overlays for measurement calculations).
