@@ -18,7 +18,7 @@
 ### 1.2 Design Logic & Prototyping Approach
 - **Universal Dual-Hole Pattern:** Added symmetric mounting holes to the base plate so a single part design works on both the left and right sides of the setup, avoiding the need for two separate models.
 - **Prototyping Strategy:** Used 3D-printed PLA to quickly test fit and clearance before making the final parts.
-- **Thermal Considerations:** Set clearance distances away from the flame so the mounts do not overheat or sag during fiber drawing runs.
+- **Thermal Considerations:** product must be heat resistant(carbonfiber).
 
 ---
 
