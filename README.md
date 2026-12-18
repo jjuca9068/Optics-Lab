@@ -17,7 +17,7 @@
 
 ### 1.2 Design Logic & Prototyping Approach
 - **Universal Dual-Hole Pattern:** Added symmetric mounting holes to the base plate so a single part design works on both the left and right sides of the setup, avoiding the need for two separate models.
-- **Prototyping Strategy:** Used 3D-printed PLA to quickly test fit and clearance before making the final parts.
+- **Prototyping Strategy:** Used 3D printed PLA to quickly test fit and clearance before making the final parts.
 - **Thermal Considerations:** product must be heat resistant(carbonfiber).
 
 ---
@@ -27,7 +27,7 @@
 #### Initial Block Prototype: [`Actuator_Support_Mod2.3mf`](./Actuator_Support_Mod2.3mf)
 I'm a tiny bit embarrassed to show my first prototype, but I must in the name of science!
 
-> **Note:** Having just a block in place made it a lot easier to figure out what I needed from it to be an efficient mount—such as mounting holes to keep it in place, two holes so I only needed to create one prototype for both opposing sides, and a flat top for the fiber holding apparatus.
+> **Note:** Having just a block in place made it a lot easier to figure out what I needed from it to be an efficient mount, such as mounting holes to keep it in place, two holes so I only needed to create one prototype for both opposing sides, and a flat top for the fiber holding apparatus.
 
 | Initial Block Prototype | Thorlabs MTS Series Stage Reference |
 | :---: | :---: |
@@ -92,8 +92,8 @@ Final assembly integrated and active in the laboratory fiber tapering rig.
 ---
 
 ### 1.5 Summary & Key Results
-- **Alignment & Versatility:** Eliminated stage binding with a dual-hole universal base plate that mounts on either side of the setup.
-- **Cost & Time:** Performed physical fit checks with standard PLA instead of carbon fiber, catching geometry issues quickly and avoiding expensive trial-and-error machining.
+- **Alignment & Versatility:** Eliminated stage binding with a dual hole universal base plate that mounts on either side of the setup.
+- **Cost & Time:** Performed physical fit checks with standard PLA instead of carbon fiber, catching geometry issues quickly and avoiding expensive trial and error printing.
 
 ---
 
@@ -102,20 +102,20 @@ Final assembly integrated and active in the laboratory fiber tapering rig.
 ### 2.1 Hardware Architecture & System Goals
 
 - **Primary Objective:** Unify separate hardware peripherals (motor controllers and high-resolution camera feed) into one browser-accessible dashboard.
-- **Core Functionality:** Enable real-time 1D stage translation in opposite directions, synchronized sequence routines, live video feed observation, image capture, and calibrated spatial measurements in micrometers ($\mu\text{m}$).
+- **Core Functionality:** Enable real time 1D stage translation in opposite directions, synchronized sequence routines, live video feed observation, image capture, and calibrated spatial measurements in micrometers ($\mu\text{m}$).
 
 | System Goals | Integrated Hardware Peripherals |
 | :--- | :--- |
 | • **Simplified Motor Control:** Centralized axis position monitoring, homing, and safety stops. | • **2x Thorlabs Motor Controllers** (KDC101 Servo Controllers) |
 | • **Unified Interface:** Integrated live camera streaming alongside dual 1D stage translation controls. | • **2x Thorlabs 1D Translation Stages** (pulling in separate directions) |
 | • **Preset Camera Control:** Adjustable exposure, gain, auto-scaling, and resolution controls. | • **1x Pixelink Industrial Camera** |
-| • **Direct Measurement:** Pixel-to-micrometer dimensional measurement overlay on the live feed. | • **1x Optical Microscope Assembly** |
+| • **Direct Measurement:** Pixel-micrometer dimensional measurement overlay on the live feed. | • **1x Optical Microscope Assembly** |
 
 ---
 
 ### 2.2 System Architecture & Logic Map
 
-The application uses an asynchronous HTTP API layer linking the browser dashboard to hardware-driver Python scripts.
+The application uses an asynchronous HTTP API layer linking the browser dashboard to hardware to driver Python scripts.
 
 | System Logic & Software Flow |
 | :---: |
@@ -131,7 +131,7 @@ The application uses an asynchronous HTTP API layer linking the browser dashboar
 
 ### 2.3 System Layout & Hardware Deployment
 
-The entire system runs on a dedicated laboratory laptop, providing direct USB interface lines to all components mounted on the optical table.
+The entire system runs on a dedicated laboratory laptop, providing direct usb  interface lines to all components mounted on the optical table.
 
 | Presentation View | Physical Laboratory Setup |
 | :---: | :---: |
@@ -146,25 +146,25 @@ Consolidates motor operations and vision streaming into a single view for active
 
 | Dashboard Overview | Key Dashboard Features |
 | :---: | :--- |
-| ![Main Dashboard](./Dashboard_Window.jpeg) | • **Dual 1D Stage Monitoring:** Live position readout ($mm$) and status tracking (Idle / Active) for two separate 1D stages.<br>• **Independent Stage Actions:** Homing, pausing, resuming, and stopping per motor.<br>• **Global Controls:** One-click `Pause Both`, `Resume Both`, and `Stop Both`.<br>• **Automated Sequences:** Dropdown selector to execute synchronized movement routines.<br>• **Quick Capture:** Instant single-frame capture directly from the main view. |
+| ![Main Dashboard](./Dashboard_Window.jpeg) | • **Dual 1D Stage Monitoring:** Live position readout ($mm$) and status tracking (Idle / Active) for two separate 1D stages.<br>• **Independent Stage Actions:** Homing, pausing, resuming, and stopping per motor.<br>• **Global Controls:** One-click `Pause Both`, `Resume Both`, and `Stop Both`.<br>• **Automated Sequences:** Dropdown selector to execute synchronized movement routines.<br>• **Quick Capture:** Single frame capture directly from the main view. |
 
 ---
 
 #### 2. Detailed Motor Control View (`motors.html`)
-Dedicated view for granular 1D stage configuration, step control, and sequence selection.
+Dedicated view for 1D stage configuration, step control, and sequence selection.
 
 | Motor Control Interface | Key Capabilities |
 | :---: | :--- |
-| ![Detailed Motor Control](./Detailed_Motor_Control_Window.jpeg) | • **Stage-Specific Readouts:** Individual telemetry windows for 1D Stage 1 and 1D Stage 2.<br>• **Manual & Step Moves:** Direct step-size configuration for precision alignment.<br>• **Independent Stage Safety:** Individual Home, Pause, Resume, and Stop toggles per motor driver.<br>• **Routine Automation:** Direct access to automated drawing and translation scripts. |
+| ![Detailed Motor Control](./Detailed_Motor_Control_Window.jpeg) | • **Stage-Specific Readouts:** Individual telemetry windows for 1D Stage 1 and 1D Stage 2.<br>• **Manual & Step Moves:** Direct step size configuration for precision alignment.<br>• **Independent Stage Safety:** Individual Home, Pause, Resume, and Stop toggles per motor driver.<br>• **Routine Automation:** Direct access to automated drawing and translation scripts. |
 
 ---
 
 #### 3. Specialized Camera & Dimensional Measurement View (`camera.html`)
-Dedicated view for fine alignment, sensor parameter tuning, and live micro-scale measurement.
+Dedicated view for fine alignment, sensor parameter tuning, and live microscale measurement.
 
 | Camera & Measurement Suite | Features & Capabilities |
 | :---: | :--- |
-| ![Camera Controls](./Detailed_Camera_Window.png) | • **Camera Parameter Tuning:** Manual entry for Exposure ($ms$) and Gain, alongside one-click Auto-Scale.<br>• **Resolution Control:** Selectable aspect ratios up to $5472 \times 3648$.<br>• **Micrometer Calibration Overlay:** Interactive line-drawing tool converts pixel distance ($px$) directly to micro-scale length ($\mu\text{m}$) based on selected microscope zoom magnification ($1\text{x}, 2\text{x}, 4\text{x}$).<br>• **Measurement Log & Calibration Override:** Real time history table keeping track of measured fiber dimensions with quick deletion and manual calibration test overrides. |
+| ![Camera Controls](./Detailed_Camera_Window.png) | • **Camera Parameter Tuning:** Manual entry for Exposure ($ms$) and Gain, alongside one click Auto-Scale.<br>• **Resolution Control:** Selectable aspect ratios up to $5472 \times 3648$.<br>• **Micrometer Calibration Overlay:** Interactive line-drawing tool converts pixel distance ($px$) directly to micro-scale length ($\mu\text{m}$) based on selected microscope zoom magnification ($1\text{x}, 2\text{x}, 4\text{x}$).<br>• **Measurement Log & Calibration Override:** Real time history table keeping track of measured fiber dimensions with quick deletion and manual calibration test overrides. |
 
 ---
 
@@ -185,8 +185,8 @@ Dedicated view for fine alignment, sensor parameter tuning, and live micro-scale
 
 ### 2.6 Summary & Key Accomplishments
 
-- **Integrated Workflow:** Replaced separate, single-purpose vendor software utilities with a lightweight, browser-based control hub.
-- **Direct Live Measurement:** Added a pixel-calibrated line tool to measure fiber thickness directly on the live camera feed without exporting images.
+- **Integrated Workflow:** Replaced separate, single purpose vendor software utilities with a single, browser based control hub.
+- **Direct Live Measurement:** Added a pixel calibrated line tool to measure fiber thickness directly on the live camera feed without exporting images.
 - **Synchronized Automation:** Enabled coordinated movement routines across two opposing 1D stages via backend Python scripts for repeatable fiber drawing.
 
 ---
@@ -202,7 +202,7 @@ Dedicated view for fine alignment, sensor parameter tuning, and live micro-scale
 
 | Project Focus | Structural Features |
 | :--- | :--- |
-| • **Flame Stabilization:** Blocks air drafts around the hydrogen burner nozzle. | • **Sturdy Framing:** Built with 4040 aluminum rails to withstand accidental bumps and support future add-ons. |
+| • **Flame Stabilization:** Blocks air drafts around the hydrogen burner nozzle. | • **Sturdy Framing:** Built with 4040 aluminum rails to withstand accidental bumps and support future add ons. |
 | • **Easy Lab Access:** Curtains slide smoothly along the frame slots. | • **Corner Brackets:** Rigid $90^\circ$ joints secured with M8 T-slot nuts and bolts. |
 
 ---
