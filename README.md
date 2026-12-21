@@ -109,42 +109,41 @@ Final assembly integrated and active in the laboratory fiber tapering rig (print
 
 ### Approach
 
-> **Note:** This was my first time programming in Python. I already have a good understanding and experience with C++, so the core ideas—classes, threading, and state tracking—were the same, but I used AI to help with a lot of the Python syntax and web boilerplate.
+> **Note:** This was my first time programming in Python. I already have a good understanding and experience with C++, so the core ideas—classes, threading, and state tracking—were the same, but I used AI to help with a lot of the Python syntax and web boilerplate. Also, this section will include slides from a presentation I used to explain my work and the system to my lab group.
 
-- **Hardware Used:** 2x Thorlabs KDC101 Servo Controllers, 2x Thorlabs 1D Translation Stages (pulling in opposite directions), 1x Pixelink Industrial Camera, and 1x Optical Microscope Assembly.
-- **How It's Built:** An HTML/CSS/JS frontend sends HTTP GET, POST, and DELETE requests to a Python backend (FastAPI) that wraps the camera and motor drivers. Everything runs locally on a lab laptop plugged straight into the optical table over USB.
+- **Hardware Used:** 2x Thorlabs KDC101 Servo Controllers, 2x Thorlabs 1D Translation Stages (pulling in opposite directions), 1x Pixelink Industrial Camera, and 1x Optical Microscope Assembly. Everything runs locally on a lab laptop plugged straight into the optical table over USB.
 
 ---
 
-### System Layout & Hardware
+### System & Hardware
 
-#### Logic Map & Physical Setup
+#### Logic Map & Physical Setup Introduction
 Mapping out how the browser talks to the Python scripts and how everything sits on the table.
 
-| System Logic & Software Flow | Presentation View | Physical Lab Setup |
+| System Logic & Software Flow | Presentation View of Hardware | Physical Lab Setup |
 | :---: | :---: | :---: |
 | ![User Interface Logic Map](./UI_Logic_Map.png) | ![Hardware Overview](./Hardware_OverView.png) | ![Lab Hardware Setup](./Hardware_Lab_View.png) |
-| *Browser-to-Python communication flow* | *Hardware layout overview* | *Actual USB setup on the optical table* |
+| *Browser-to-Python communication flow* | *Hardware* | *Top View* |
 
 ---
 
 ### Interface Views
 
 #### Main Dashboard ([index.html](./index.html))
-My main screen for running experiments—puts the live camera feed and basic motor controls side by side.
+My main screen for pulling optical fiber, the live camera feed and basic motor controls side by side.
 
 | Dashboard Overview | Key Features |
 | :---: | :--- |
-| ![Main Dashboard](./Dashboard_Window.jpeg) | • Live position (mm) and Idle/Active status for both 1D stages<br>• Per-motor Home, Pause, Resume, Stop<br>• Global Pause Both, Resume Both, Stop Both<br>• Sequence dropdown and quick frame capture |
+| ![Main Dashboard](./Dashboard_Window.jpeg) | • Live position (mm) and Idle/Active status for both 1D stages<br>• motor Home, Pause, Resume, Stop<br>• Global Pause Both, Resume Both, Stop Both<br>• Sequence dropdown and quick frame capture |
 
 ---
 
 #### Motor Control View ([motors.html](./motors.html))
-Separate page for dialing in stage positions, stepping, and running saved routines.
+Separate page for dialing in stage positions, stepping, and running saved/imported routines.
 
 | Motor Control Interface | Key Features |
 | :---: | :--- |
-| ![Detailed Motor Control](./Detailed_Motor_Control_Window.jpeg) | • Individual telemetry for Stage 1 and Stage 2<br>• Direct step-size moves for alignment<br>• Independent Home, Pause, Resume, Stop controls<br>• Automated pull sequence selector |
+| ![Detailed Motor Control](./Detailed_Motor_Control_Window.jpeg) | • Individual telemetry for Stage 1 and Stage 2<br>• Independent Home, Pause, Resume, Stop controls<br>• Automated pull sequence selector |
 
 ---
 
@@ -153,7 +152,7 @@ Separate page for tweaking camera settings and measuring fiber thickness live.
 
 | Camera & Measurement Suite | Key Features |
 | :---: | :--- |
-| ![Camera Controls](./Detailed_Camera_Window.png) | • Manual Exposure (ms), Gain, and Auto-Scale<br>• Resolution presets up to 5472 x 3648<br>• Line-drawing overlay converting pixels (px) to $\mu\text{m}$ for 1x, 2x, 4x zoom<br>• Measurement history table with deletion and manual calibration override |
+| ![Camera Controls](./Detailed_Camera_Window.png) | • Manual Exposure (ms), Gain, and Auto-Scale<br>• Resolution presets up to 5472 x 3648<br>• Line drawing overlay converting pixels (px) to $\mu\text{m}$ for 1x, 2x, 4x zoom<br>• Measurement history table with deletion and manual calibration override |
 
 ---
 
@@ -165,9 +164,10 @@ Separate page for tweaking camera settings and measuring fiber thickness live.
   - Uses a thread lock so simultaneous requests don't collide.
 
 - **[motor_controller.py](./motor_controller.py)**
-  - Declares the MotorController class and the Z8_COUNTS_PER_MM (34304) scaling constant for the Thorlabs stages.
+  - Declares the MotorController class and the scaling constant for the Thorlabs stages.
   - Contains methods for homing (home, set_custom_home), moving and speed control (move_to, set_velocity_profile), safety actions (stop, pause, resume), running step lists (run_sequence), polling state (get_status), and disconnecting (close).
   - Runs homing and multi-step sequences on background threads so the server stays responsive, and falls back to mock mode if a stage isn't plugged in.
+  - (specifically so I could make changes to the system at home using mock mode and Thorlabs Kinesis Simulator) 
 
 - **[main.py](./main.py)**
   - Creates the FastAPI app server and declares the Pydantic data models (SequenceStep, SequencePayload, DualSequencePayload, VelocityPayload, SavedSequence) to structure incoming requests.
@@ -180,7 +180,7 @@ Separate page for tweaking camera settings and measuring fiber thickness live.
 - **[camera.html](./camera.html)** – Camera settings page and live pixel-to-micron measuring tool.
 - **[style.css](./style.css)** – Dark-mode styling shared across all pages.
 
-#### How They Work Together
+#### Steps explained during presentation
 1. On startup, main.py creates the camera, motor1, and motor2 objects from camera_controller.py and motor_controller.py.
 2. When you click a button or load the live feed in the browser (index.html, motors.html, camera.html), the page sends an HTTP request to a route in main.py.
 3. main.py validates the request using its Pydantic models, then calls the matching method on camera, motor1, or motor2 (for example, camera.get_frame_jpeg() for video or motor1.run_sequence() for pulling).
@@ -189,8 +189,8 @@ Separate page for tweaking camera settings and measuring fiber thickness live.
 ---
 
 ### Summary
-- **Single Interface:** Replaced separate vendor utilities with one browser-based control hub.
-- **Live Measurement:** Added calibrated on-feed pixel-to-micron measuring without exporting images.
+- **Single Interface:** Replaced separate vendor utilities with one browser based control hub.
+- **Live Measurement:** Added calibrated pixel-to-micron measuring without exporting images.
 - **Repeatable Pulls:** Synchronized opposing 1D stage motion in Python for consistent fiber tapering.
 
 ---
