@@ -6,47 +6,50 @@
 
 ---
 
-# 1. Translational Stage Mounts
+#  Translational Stage Mounts
 
-### 1.1 Project Task & Engineering Challenge
+###  Project Task 
 - **Objective:** Securely mount specialized fiber holders onto translational stages to draw optical fiber under controlled tension over a hydrogen flame.
 - **Constraints:** Commercial stage hardware lacked vertical offset for the desired tapering system.
-- **Goal:** Design and build a custom mount that holds the fiber holders at the exact height and distance needed from both the camera and the hydrogen flame.
+
 
 ---
 
-### 1.2 Design Logic & Prototyping Approach
-- **Universal Dual-Hole Pattern:** Added symmetric mounting holes to the base plate so a single part design works on both the left and right sides of the setup, avoiding the need for two separate models.
-- **Prototyping Strategy:** Used 3D printed PLA to quickly test fit and clearance before making the final parts.
+###  Prototyping Approach
+
+- **Prototyping Strategy:** Used 3D printed PLA to test fit and clearance before making the final parts.
 - **Thermal Considerations:** product must be heat resistant(carbonfiber).
 
 ---
 
-### 1.3 Iteration History & Development
+###  Iteration History & Development
 
 #### Initial Block Prototype: [`Actuator_Support_Mod2.3mf`](./Actuator_Support_Mod2.3mf)
 I'm a tiny bit embarrassed to show my first prototype, but I must in the name of science!
 
-> **Note:** Having just a block in place made it a lot easier to figure out what I needed from it to be an efficient mount, such as mounting holes to keep it in place, two holes so I only needed to create one prototype for both opposing sides, and a flat top for the fiber holding apparatus.
+> **Note:** Having just a block in place made it a lot easier to figure out what I needed from it to be an efficient mount, such as and obviously mounting holes to keep it in place, two holes so I only needed to create one prototype for both opposing sides, and a flat top for the fiber holding apparatus.
 
 | Initial Block Prototype | Thorlabs MTS Series Stage Reference |
 | :---: | :---: |
 | ![Actuator Support Mod2](./Actuator_Support_Mod2.png) | ![Thorlabs MTS Stage Diagram](./Thorlabs_MTS_Diagram.jpg) |
-| *First block prototype (`Actuator_Support_Mod2.3mf`)* | *Dimension reference from Thorlabs MTS Series brushed DC motorized translational stages* |
+| *First block prototype (`Actuator_Support_Mod2.3mf`)* (I couldn't find the physical prototype) -- | *Dimension reference from Thorlabs* |
 
 ---
 
-#### Phase 1: Early Prototypes & Initial Fit Check
+#### Early Prototypes 
+At this point I had a general idea of what I needed: mounting holes, hole for the vertical pole attached to the stage, sturdy flat surface for the fiber mount to rest on, material efficient design.
+The material efficiency requirement clashed with the first block prototype and my solution was a two-piece design of a thicker mounted base and a lighter flat top. 
+To ensure a stable top, I included thick walls on the bottom peice with holes that mirrored extrusions included on the top peice.
 Initial spatial checks to test stage mounting hole spacing and overall base plate geometry.
 
-| Base Plate (V1) | Prototype Fit-Check Reference |
+| Prototype Fit-Check Reference | Base Plate (V1) |
 | :---: | :---: |
-| ![Base V1](Base-V1.jpeg) | ![Test Assembly](Test-Base-V1.jpeg) |
-| *Initial base mounting plate* | *Prototype built to test stage mounting fit and hole alignment* |
+| ![Test Assembly](Test-Base-V1.jpeg)| ![Base V1](Base-V1.jpeg) |
+| *Prototype built to test stage mounting fit and hole alignment* | *Initial base mounting plate* |
 
 ---
 
-#### Phase 2: Clearance Check
+####  Clearance Check
 Testing the upper bracket fit and checking stage movement clearance.
 
 | Top Bracket (V1) | Failed Fit Check (Side View) |
@@ -58,7 +61,7 @@ Testing the upper bracket fit and checking stage movement clearance.
 
 ---
 
-#### Phase 3: Alignment Fix & Lid Modification
+####  Alignment Fix & Lid Modification
 Upgraded base plate design and modified lid geometry to fix alignment, accounting for the fact that the fiber holder is not symmetric across its stage pole mounting hole.
 
 | Base Plate (V2) | Alignment Verification |
@@ -68,7 +71,7 @@ Upgraded base plate design and modified lid geometry to fix alignment, accountin
 
 ---
 
-#### Phase 4: Final Production Setup
+####  Final Production Setup
 Final assembly integrated and active in the laboratory fiber tapering rig.
 
 | Final Deployment | Overhead View | Mount Interface Detail |
@@ -78,7 +81,7 @@ Final assembly integrated and active in the laboratory fiber tapering rig.
 
 ---
 
-### 1.4 3D Printable Models (STL)
+###  3D Printable Models (STL)
 
 - **[Final Design](Final_Design.stl)**
 - **[Full Base V2](Full_Base_V2.stl)**
@@ -91,15 +94,15 @@ Final assembly integrated and active in the laboratory fiber tapering rig.
 
 ---
 
-### 1.5 Summary & Key Results
+###  Summary & Key Results
 - **Alignment & Versatility:** Eliminated stage binding with a dual hole universal base plate that mounts on either side of the setup.
 - **Cost & Time:** Performed physical fit checks with standard PLA instead of carbon fiber, catching geometry issues quickly and avoiding expensive trial and error printing.
 
 ---
 
-# 2. Integrated Lab Control & Vision System GUI
+#  Integrated Lab Control & Vision System GUI
 
-### 2.1 Hardware Architecture & System Goals
+###  Hardware Architecture & System Goals
 
 - **Primary Objective:** Unify separate hardware peripherals (motor controllers and high-resolution camera feed) into one browser-accessible dashboard.
 - **Core Functionality:** Enable real time 1D stage translation in opposite directions, synchronized sequence routines, live video feed observation, image capture, and calibrated spatial measurements in micrometers ($\mu\text{m}$).
