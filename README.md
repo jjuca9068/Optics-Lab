@@ -40,48 +40,48 @@ I'm a tiny bit embarrassed to show my first prototype, but I must in the name of
 At this point I had a general idea of what I needed: mounting holes, hole for the vertical pole attached to the stage, sturdy flat surface for the fiber mount to rest on, material efficient design.
 The material efficiency requirement clashed with the first block prototype and my solution was a two-piece design of a thicker mounted base and a lighter flat top. 
 To ensure a stable top, I included thick walls on the bottom peice with holes that mirrored extrusions included on the top peice.
-Initial spatial checks to test stage mounting hole spacing and overall base plate geometry.
 
-| Prototype Fit-Check Reference | Base Plate (V1) |
+| Just the base plate to test correct geometry | Full Bottom Piece |
 | :---: | :---: |
 | ![Test Assembly](Test-Base-V1.jpeg)| ![Base V1](Base-V1.jpeg) |
-| *Prototype built to test stage mounting fit and hole alignment* | *Initial base mounting plate* |
+| * built to test stage mounting fit and hole alignment* | *design includes counterbore for mounting screws* |
 
 ---
 
-####  Clearance Check
-Testing the upper bracket fit and checking stage movement clearance.
+####  Top-Bottom pairing check
+Testing the top and bottom alignment.
 
 | Top Bracket (V1) | Failed Fit Check (Side View) |
 | :---: | :---: |
 | ![Top V1](Top-V1.jpeg) | ![Failed Side View](Base-Top-Failed-SideView.jpeg) |
-| *First top bracket geometry* | *Side view clearance check* |
+| *First top* | *Side view clearance check* |
 
-- **Finding:** The clearance check passed, but the lid-to-base geometry did not line up. Adjustments were made to side offsets and hole counterbores for the next revision.
+- **Finding:** lid-to-base geometry did not line up. Adjustments were made to position of the middle extrusion.
+- Connecting pieces sizes should have some clearance...
 
 ---
 
-####  Alignment Fix & Lid Modification
-Upgraded base plate design and modified lid geometry to fix alignment, accounting for the fact that the fiber holder is not symmetric across its stage pole mounting hole.
+#### Top-Bottom Improvements.
+Upgraded base design and modified lid geometry and hole positions, accounting for the fact that the fiber holder is not symmetric across the stage pole mounting hole.
 
 | Base Plate (V2) | Alignment Verification |
 | :---: | :---: |
 | ![Base V2](Base-V2.jpeg) | ![Failed Alignment](Base-Top-Failed.jpeg) |
-| *Reinforced base plate V2* | *Alignment verification and clearance test* |
+| *Includes second hole for single prototype design across both opposing stages and slightly larger holes than extrustions on the top* | *Alignment verification* |
 
 ---
 
 ####  Final Production Setup
-Final assembly integrated and active in the laboratory fiber tapering rig.
+Final assembly integrated and active in the laboratory fiber tapering rig (printed in ABS-CF).
 
 | Final Deployment | Overhead View | Mount Interface Detail |
 | :---: | :---: | :---: |
 | ![Final Assembly](Final-Product-In-Action.jpeg) | ![Top View](Final-Product-In-Action-Top-View.jpeg) | ![Untopped](Final-Product-In-Action-Untopped.jpeg) |
-| *In operation over hydrogen flame* | *Overhead optical alignment check* | *Stage mounting interface* |
+| *In operation over hydrogen flame* | *Overhead * | *Exposed Base* |
 
 ---
 
-###  3D Printable Models (STL)
+###   (STL)
 
 - **[Final Design](Final_Design.stl)**
 - **[Full Base V2](Full_Base_V2.stl)**
@@ -94,7 +94,7 @@ Final assembly integrated and active in the laboratory fiber tapering rig.
 
 ---
 
-###  Summary & Key Results
+###  Summary
 - **Alignment & Versatility:** Eliminated stage binding with a dual hole universal base plate that mounts on either side of the setup.
 - **Cost & Time:** Performed physical fit checks with standard PLA instead of carbon fiber, catching geometry issues quickly and avoiding expensive trial and error printing.
 
