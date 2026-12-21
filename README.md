@@ -1,54 +1,53 @@
 # Table of Contents
-- [1. Translational Stage Mounts](#1-translational-stage-mounts)
-- [2. Integrated Lab Control & Vision System GUI](#2-integrated-lab-control--vision-system-gui)
-- [3. Hydrogen Flame Draft Protection Enclosure](#3-hydrogen-flame-draft-protection-enclosure)
-- [4. Project Presentations & Documentation](#4-project-presentations--documentation)
+- [Translational Stage Mounts](#translational-stage-mounts)
+- [Integrated Lab Control & Vision System GUI](#integrated-lab-control--vision-system-gui)
+- [Hydrogen Flame Draft Protection Enclosure](#hydrogen-flame-draft-protection-enclosure)
+- [Project Presentations & Documentation](#project-presentations--documentation)
 
 ---
 
-#  Translational Stage Mounts
+# Translational Stage Mounts
 
-###  Project Task 
+### Project Task 
 - **Objective:** Securely mount specialized fiber holders onto translational stages to draw optical fiber under controlled tension over a hydrogen flame.
 - **Constraints:** Commercial stage hardware lacked vertical offset for the desired tapering system.
 
-
 ---
 
-###  Prototyping Approach
+### Prototyping Approach
 
 - **Prototyping Strategy:** Used 3D printed PLA to test fit and clearance before making the final parts.
-- **Thermal Considerations:** product must be heat resistant(carbonfiber).
+- **Thermal Considerations:** Product must be heat resistant (carbon fiber).
 
 ---
 
-###  Iteration History & Development
+### Iteration History & Development
 
 #### Initial Block Prototype: [`Actuator_Support_Mod2.3mf`](./Actuator_Support_Mod2.3mf)
 I'm a tiny bit embarrassed to show my first prototype, but I must in the name of science!
 
-> **Note:** Having just a block in place made it a lot easier to figure out what I needed from it to be an efficient mount, such as and obviously mounting holes to keep it in place, two holes so I only needed to create one prototype for both opposing sides, and a flat top for the fiber holding apparatus.
+> **Note:** Having just a block in place made it a lot easier to figure out what I needed from it to be an efficient mount—obviously mounting holes to keep it in place, two holes so I only needed to create one prototype for both opposing sides, and a flat top for the fiber holding apparatus.
 
 | Initial Block Prototype | Thorlabs MTS Series Stage Reference |
 | :---: | :---: |
 | ![Actuator Support Mod2](./Actuator_Support_Mod2.png) | ![Thorlabs MTS Stage Diagram](./Thorlabs_MTS_Diagram.jpg) |
-| *First block prototype (`Actuator_Support_Mod2.3mf`)* (I couldn't find the physical prototype) -- | *Dimension reference from Thorlabs* |
+| *First block prototype (`Actuator_Support_Mod2.3mf` — couldn't find the physical prototype)* | *Dimension reference from Thorlabs* |
 
 ---
 
 #### Early Prototypes 
-At this point I had a general idea of what I needed: mounting holes, hole for the vertical pole attached to the stage, sturdy flat surface for the fiber mount to rest on, material efficient design.
-The material efficiency requirement clashed with the first block prototype and my solution was a two-piece design of a thicker mounted base and a lighter flat top. 
-To ensure a stable top, I included thick walls on the bottom peice with holes that mirrored extrusions included on the top peice.
+At this point I had a general idea of what I needed: mounting holes, a hole for the vertical pole attached to the stage, a sturdy flat surface for the fiber mount to rest on, and a material-efficient design.
+The material efficiency requirement clashed with the first block prototype, so my solution was a two-piece design: a thicker mounted base and a lighter flat top.
+To keep the top stable, I included thick walls on the bottom piece with holes that mirrored extrusions on the top piece.
 
 | Just the base plate to test correct geometry | Full Bottom Piece |
 | :---: | :---: |
-| ![Test Assembly](Test-Base-V1.jpeg)| ![Base V1](Base-V1.jpeg) |
-| * built to test stage mounting fit and hole alignment* | *design includes counterbore for mounting screws* |
+| ![Test Assembly](Test-Base-V1.jpeg) | ![Base V1](Base-V1.jpeg) |
+| *Built to test stage mounting fit and hole alignment* | *Design includes counterbore for mounting screws* |
 
 ---
 
-####  Top-Bottom pairing check
+#### Top-Bottom Pairing Check
 Testing the top and bottom alignment.
 
 | Top Bracket (V1) | Failed Fit Check (Side View) |
@@ -56,32 +55,32 @@ Testing the top and bottom alignment.
 | ![Top V1](Top-V1.jpeg) | ![Failed Side View](Base-Top-Failed-SideView.jpeg) |
 | *First top* | *Side view clearance check* |
 
-- **Finding:** lid-to-base geometry did not line up. Adjustments were made to position of the middle extrusion.
-- Connecting pieces sizes should have some clearance...
+- **Finding:** Lid-to-base geometry did not line up. Adjusted the position of the middle extrusion.
+- Connecting piece sizes needed added clearance.
 
 ---
 
-#### Top-Bottom Improvements.
+#### Top-Bottom Improvements
 Upgraded base design and modified lid geometry and hole positions, accounting for the fact that the fiber holder is not symmetric across the stage pole mounting hole.
 
 | Base Plate (V2) | Alignment Verification |
 | :---: | :---: |
 | ![Base V2](Base-V2.jpeg) | ![Failed Alignment](Base-Top-Failed.jpeg) |
-| *Includes second hole for single prototype design across both opposing stages and slightly larger holes than extrustions on the top* | *Alignment verification* |
+| *Includes second hole for a single universal design across both opposing stages and slightly larger holes than the extrusions on the top* | *Alignment verification* |
 
 ---
 
-####  Final Production Setup
+#### Final Production Setup
 Final assembly integrated and active in the laboratory fiber tapering rig (printed in ABS-CF).
 
 | Final Deployment | Overhead View | Mount Interface Detail |
 | :---: | :---: | :---: |
 | ![Final Assembly](Final-Product-In-Action.jpeg) | ![Top View](Final-Product-In-Action-Top-View.jpeg) | ![Untopped](Final-Product-In-Action-Untopped.jpeg) |
-| *In operation over hydrogen flame* | *Overhead * | *Exposed Base* |
+| *In operation over hydrogen flame* | *Overhead* | *Exposed Base* |
 
 ---
 
-###   (STL)
+### STL Files
 
 - **[Final Design](Final_Design.stl)**
 - **[Full Base V2](Full_Base_V2.stl)**
@@ -94,153 +93,145 @@ Final assembly integrated and active in the laboratory fiber tapering rig (print
 
 ---
 
-###  Summary
-- **Alignment & Versatility:** Eliminated stage binding with a dual hole universal base plate that mounts on either side of the setup.
-- **Cost & Time:** Performed physical fit checks with standard PLA instead of carbon fiber, catching geometry issues quickly and avoiding expensive trial and error printing.
+### Summary
+- **Alignment & Versatility:** Eliminated stage binding with a dual-hole universal base plate that mounts on either side of the setup.
+- **Cost & Time:** Performed physical fit checks with standard PLA instead of carbon fiber, catching geometry issues quickly and avoiding expensive trial-and-error printing.
 
 ---
 
-#  Integrated Lab Control & Vision System GUI
+# Integrated Lab Control & Vision System GUI
 
-###  Hardware Architecture & System Goals
-
-- **Primary Objective:** Unify separate hardware peripherals (motor controllers and high-resolution camera feed) into one browser-accessible dashboard.
-- **Core Functionality:** Enable real time 1D stage translation in opposite directions, synchronized sequence routines, live video feed observation, image capture, and calibrated spatial measurements in micrometers ($\mu\text{m}$).
-
-| System Goals | Integrated Hardware Peripherals |
-| :--- | :--- |
-| • **Simplified Motor Control:** Centralized axis position monitoring, homing, and safety stops. | • **2x Thorlabs Motor Controllers** (KDC101 Servo Controllers) |
-| • **Unified Interface:** Integrated live camera streaming alongside dual 1D stage translation controls. | • **2x Thorlabs 1D Translation Stages** (pulling in separate directions) |
-| • **Preset Camera Control:** Adjustable exposure, gain, auto-scaling, and resolution controls. | • **1x Pixelink Industrial Camera** |
-| • **Direct Measurement:** Pixel-micrometer dimensional measurement overlay on the live feed. | • **1x Optical Microscope Assembly** |
+### Project Task
+- **Objective:** Combine the motor controllers and microscope camera into one browser-based dashboard so I didn't have to bounce between separate vendor programs.
+- **Constraints:** Needed live control of two opposing 1D stages, a live camera feed, image capture, and a way to measure fiber diameter in micrometers ($\mu\text{m}$) directly on screen.
 
 ---
 
-### 2.2 System Architecture & Logic Map
+### Approach
 
-The application uses an asynchronous HTTP API layer linking the browser dashboard to hardware to driver Python scripts.
+> **Note:** This was my first time programming in Python. I already have a good understanding and experience with C++, so the core ideas—classes, threading, and state tracking—were the same, but I used AI to help with a lot of the Python syntax and web boilerplate.
 
-| System Logic & Software Flow |
-| :---: |
-| ![User Interface Logic Map](./UI_Logic_Map.png) |
-| *Frontend to backend communication architecture via HTTP GET/POST requests* |
-
-#### Technical Stack Breakdown:
-- **Front End:** HTML, CSS, JavaScript (Fetch API for asynchronous `GET`/`POST` requests, responsive canvas overlays for measurement calculations).
-- **Back End:** Python (REST API via `main.py`), controlling physical devices through (`motor_controller.py` and `camera_controller.py`).
-- **Communication:** JSON response handling for real time motor updates (positioning, idle status) and live video streaming.
+- **Hardware Used:** 2x Thorlabs KDC101 Servo Controllers, 2x Thorlabs 1D Translation Stages (pulling in opposite directions), 1x Pixelink Industrial Camera, and 1x Optical Microscope Assembly.
+- **How It's Built:** An HTML/CSS/JS frontend sends HTTP GET, POST, and DELETE requests to a Python backend (FastAPI) that wraps the camera and motor drivers. Everything runs locally on a lab laptop plugged straight into the optical table over USB.
 
 ---
 
-### 2.3 System Layout & Hardware Deployment
+### System Layout & Hardware
 
-The entire system runs on a dedicated laboratory laptop, providing direct usb  interface lines to all components mounted on the optical table.
+#### Logic Map & Physical Setup
+Mapping out how the browser talks to the Python scripts and how everything sits on the table.
 
-| Presentation View | Physical Laboratory Setup |
-| :---: | :---: |
-| ![Hardware Overview](./Hardware_OverView.png) | ![Lab Hardware Setup](./Hardware_Lab_View.png) |
+| System Logic & Software Flow | Presentation View | Physical Lab Setup |
+| :---: | :---: | :---: |
+| ![User Interface Logic Map](./UI_Logic_Map.png) | ![Hardware Overview](./Hardware_OverView.png) | ![Lab Hardware Setup](./Hardware_Lab_View.png) |
+| *Browser-to-Python communication flow* | *Hardware layout overview* | *Actual USB setup on the optical table* |
 
 ---
 
-### 2.4 User Interface & Operational Control
+### Interface Views
 
-#### 1. Main Control Dashboard (`index.html`)
-Consolidates motor operations and vision streaming into a single view for active experimentation.
+#### Main Dashboard ([index.html](./index.html))
+My main screen for running experiments—puts the live camera feed and basic motor controls side by side.
 
-| Dashboard Overview | Key Dashboard Features |
+| Dashboard Overview | Key Features |
 | :---: | :--- |
-| ![Main Dashboard](./Dashboard_Window.jpeg) | • **Dual 1D Stage Monitoring:** Live position readout ($mm$) and status tracking (Idle / Active) for two separate 1D stages.<br>• **Independent Stage Actions:** Homing, pausing, resuming, and stopping per motor.<br>• **Global Controls:** One-click `Pause Both`, `Resume Both`, and `Stop Both`.<br>• **Automated Sequences:** Dropdown selector to execute synchronized movement routines.<br>• **Quick Capture:** Single frame capture directly from the main view. |
+| ![Main Dashboard](./Dashboard_Window.jpeg) | • Live position (mm) and Idle/Active status for both 1D stages<br>• Per-motor Home, Pause, Resume, Stop<br>• Global Pause Both, Resume Both, Stop Both<br>• Sequence dropdown and quick frame capture |
 
 ---
 
-#### 2. Detailed Motor Control View (`motors.html`)
-Dedicated view for 1D stage configuration, step control, and sequence selection.
+#### Motor Control View ([motors.html](./motors.html))
+Separate page for dialing in stage positions, stepping, and running saved routines.
 
-| Motor Control Interface | Key Capabilities |
+| Motor Control Interface | Key Features |
 | :---: | :--- |
-| ![Detailed Motor Control](./Detailed_Motor_Control_Window.jpeg) | • **Stage-Specific Readouts:** Individual telemetry windows for 1D Stage 1 and 1D Stage 2.<br>• **Manual & Step Moves:** Direct step size configuration for precision alignment.<br>• **Independent Stage Safety:** Individual Home, Pause, Resume, and Stop toggles per motor driver.<br>• **Routine Automation:** Direct access to automated drawing and translation scripts. |
+| ![Detailed Motor Control](./Detailed_Motor_Control_Window.jpeg) | • Individual telemetry for Stage 1 and Stage 2<br>• Direct step-size moves for alignment<br>• Independent Home, Pause, Resume, Stop controls<br>• Automated pull sequence selector |
 
 ---
 
-#### 3. Specialized Camera & Dimensional Measurement View (`camera.html`)
-Dedicated view for fine alignment, sensor parameter tuning, and live microscale measurement.
+#### Camera & Measurement View ([camera.html](./camera.html))
+Separate page for tweaking camera settings and measuring fiber thickness live.
 
-| Camera & Measurement Suite | Features & Capabilities |
+| Camera & Measurement Suite | Key Features |
 | :---: | :--- |
-| ![Camera Controls](./Detailed_Camera_Window.png) | • **Camera Parameter Tuning:** Manual entry for Exposure ($ms$) and Gain, alongside one click Auto-Scale.<br>• **Resolution Control:** Selectable aspect ratios up to $5472 \times 3648$.<br>• **Micrometer Calibration Overlay:** Interactive line-drawing tool converts pixel distance ($px$) directly to micro-scale length ($\mu\text{m}$) based on selected microscope zoom magnification ($1\text{x}, 2\text{x}, 4\text{x}$).<br>• **Measurement Log & Calibration Override:** Real time history table keeping track of measured fiber dimensions with quick deletion and manual calibration test overrides. |
+| ![Camera Controls](./Detailed_Camera_Window.png) | • Manual Exposure (ms), Gain, and Auto-Scale<br>• Resolution presets up to 5472 x 3648<br>• Line-drawing overlay converting pixels (px) to $\mu\text{m}$ for 1x, 2x, 4x zoom<br>• Measurement history table with deletion and manual calibration override |
 
 ---
 
-### 2.5 Software Repository & Source Files
+### Source Files
 
-#### **Back End (Python Server & Controllers)**
-- 🐍 **[main.py](./main.py)** – Server entry point and API routes (`GET`/`POST`).
-- 🐍 **[motor_controller.py](./motor_controller.py)** – Thorlabs motor translation controller.
-- 🐍 **[camera_controller.py](./camera_controller.py)** – Pixelink camera capture, settings, and video feed.
+- **[camera_controller.py](./camera_controller.py)**
+  - Declares the CameraController class to manage the PixeLINK camera (with a mock fallback mode if the hardware isn't connected).
+  - Contains methods for grabbing JPEG frames (get_frame_jpeg), adjusting exposure, gain, and centered resolution (set_exposure, set_gain, set_resolution), and automatically balancing brightness (auto_scale).
+  - Uses a thread lock so simultaneous requests don't collide.
 
-#### **Front End (User Interface)**
-- 📄 **[index.html](./index.html)** – Main dashboard layout.
-- 📄 **[camera.html](./camera.html)** – Live video feed, camera settings, and measurement tool.
-- 📄 **[motors.html](./motors.html)** – Standalone motor stage control page.
-- 🎨 **[style.css](./style.css)** – UI styling and dark mode layout.
+- **[motor_controller.py](./motor_controller.py)**
+  - Declares the MotorController class and the Z8_COUNTS_PER_MM (34304) scaling constant for the Thorlabs stages.
+  - Contains methods for homing (home, set_custom_home), moving and speed control (move_to, set_velocity_profile), safety actions (stop, pause, resume), running step lists (run_sequence), polling state (get_status), and disconnecting (close).
+  - Runs homing and multi-step sequences on background threads so the server stays responsive, and falls back to mock mode if a stage isn't plugged in.
 
----
+- **[main.py](./main.py)**
+  - Creates the FastAPI app server and declares the Pydantic data models (SequenceStep, SequencePayload, DualSequencePayload, VelocityPayload, SavedSequence) to structure incoming requests.
+  - Imports and initializes one CameraController instance (camera) and two MotorController instances (motor1 and motor2 using serials 27270997 and 27271282) on startup, then calls close() on shutdown.
+  - Stores the calibration_data dictionary (microns per pixel for 1x–4x zoom) and reads/writes saved routines to sequences.json.
+  - Exposes all HTTP GET, POST, and DELETE routes called by the browser UI—including live MJPEG video streaming (/video_feed), image capture, automatic fiber edge-width measurement (/camera/measure_fiber), single-motor controls, and synchronized dual-motor runs (/sequence/run_both).
 
-### 2.6 Summary & Key Accomplishments
+- **[index.html](./index.html)** – Main dashboard layout combining live video and motor controls.
+- **[motors.html](./motors.html)** – Standalone page for step moves and sequence selection.
+- **[camera.html](./camera.html)** – Camera settings page and live pixel-to-micron measuring tool.
+- **[style.css](./style.css)** – Dark-mode styling shared across all pages.
 
-- **Integrated Workflow:** Replaced separate, single purpose vendor software utilities with a single, browser based control hub.
-- **Direct Live Measurement:** Added a pixel calibrated line tool to measure fiber thickness directly on the live camera feed without exporting images.
-- **Synchronized Automation:** Enabled coordinated movement routines across two opposing 1D stages via backend Python scripts for repeatable fiber drawing.
-
----
-
-# 3. Hydrogen Flame Draft Protection Enclosure
-
----
-
-### 3.1 Problem Statement & Solution Overview
-
-- **Problem:** Lab air currents and HVAC airflow caused the hydrogen flame to flicker, leading to uneven fiber tapers.
-- **Solution:** Built a sturdy 4040 aluminum frame with corner brackets, sliding hooks, and flame-retardant curtains to block drafts while keeping easy access to the stages.
-
-| Project Focus | Structural Features |
-| :--- | :--- |
-| • **Flame Stabilization:** Blocks air drafts around the hydrogen burner nozzle. | • **Sturdy Framing:** Built with 4040 aluminum rails to withstand accidental bumps and support future add ons. |
-| • **Easy Lab Access:** Curtains slide smoothly along the frame slots. | • **Corner Brackets:** Rigid $90^\circ$ joints secured with M8 T-slot nuts and bolts. |
+#### How They Work Together
+1. On startup, main.py creates the camera, motor1, and motor2 objects from camera_controller.py and motor_controller.py.
+2. When you click a button or load the live feed in the browser (index.html, motors.html, camera.html), the page sends an HTTP request to a route in main.py.
+3. main.py validates the request using its Pydantic models, then calls the matching method on camera, motor1, or motor2 (for example, camera.get_frame_jpeg() for video or motor1.run_sequence() for pulling).
+4. The hardware controllers talk to the physical devices (or mock state), and main.py sends the updated status, image stream, or measurement back to the browser.
 
 ---
 
-### 3.2 Structural Frame, Layout & Assembly Views
+### Summary
+- **Single Interface:** Replaced separate vendor utilities with one browser-based control hub.
+- **Live Measurement:** Added calibrated on-feed pixel-to-micron measuring without exporting images.
+- **Repeatable Pulls:** Synchronized opposing 1D stage motion in Python for consistent fiber tapering.
+
+---
+
+# Hydrogen Flame Draft Protection Enclosure
+
+### Problem & Solution
+
+- **Problem:** Lab air currents and HVAC drafts caused the hydrogen flame to flicker, leading to uneven fiber tapers.
+- **Solution:** Built a 4040 aluminum extrusion frame with corner brackets, sliding T-slot hooks, and flame-retardant vinyl curtains to block airflow while keeping quick access to the stages.
+
+---
+
+### Frame Layout & Assembly
 
 | Initial Concept Sketch | Assembled Frame (Top View) | Corner Connector Detail |
 | :---: | :---: | :---: |
 | ![Initial Concept Sketch](./Unrevised_Sketch_View.jpeg) | ![Frame Top View](./Frame_Top_View.jpeg) | ![Corner Joint Detail](./Frame_Corner_View.jpeg) |
-| *Initial structural layout and dimensioning sketch* | *Top-down perspective of assembled aluminum frame* | *Close-up of 4040 aluminum corner brackets holding frame rails* |
+| *Initial layout and dimensioning sketch* | *Top-down view of assembled frame* | *4040 corner brackets holding rails* |
 
-#### Bill of Materials & Hardware Specifications
+#### Bill of Materials
 
-| Component / Hardware Item | Quantity | Material / Description | Function |
+| Item | Qty | Description | Function |
 | :--- | :---: | :--- | :--- |
-| **4040 Aluminum Extrusion Rails (800mm)** | 6 Rails | Silver Anodized Rail ($800\text{mm}$) | Vertical and upper frame rails |
-| **4040 Aluminum Extrusion Rails (700mm)** | 6 Rails | Silver Rail ($700\text{mm}$ / 27.5") | Base and cross-support rails |
-| **3540 Corner Bracket Connectors** | 14 Units | Black Anodized Corner Brackets | $90^\circ$ right-angle rail joints |
-| **Extrusion Sliding Hooks** | 12 Pack | Black 3030/4040 T-Slot Hooks | Sliding hooks for hanging curtains |
-| **T-Slot Fasteners & Hex Bolts** | 1 Set | M8 T-Slot Nuts & Hex Screws | Hardware locking brackets into rail slots |
-| **Draft Protection Curtains** | 4 Panels | Flame-Retardant Anti-Draft Vinyl | Hanging barrier blocking air currents |
+| **4040 Aluminum Extrusion Rails (800mm)** | 6 | Silver anodized | Vertical and upper frame rails |
+| **4040 Aluminum Extrusion Rails (700mm)** | 6 | Silver anodized (27.5") | Base and cross-support rails |
+| **3540 Corner Bracket Connectors** | 14 | Black anodized | $90^\circ$ rail joints |
+| **Extrusion Sliding Hooks** | 12 | Black 3030/4040 T-slot hooks | Curtain hangers |
+| **T-Slot Fasteners & Hex Bolts** | 1 set | M8 T-slot nuts and hex screws | Secures brackets to rail slots |
+| **Draft Protection Curtains** | 4 | Flame-retardant anti-draft vinyl | Blocks ambient airflow |
 
 ---
 
-### 3.3 Summary
-
-- **Enhanced Flame Stability:** Isolated the hydrogen flame zone from ambient lab drafts.
-- **Repeatable Fiber Tapering:** Reduced variations in drawn optical fibers caused by flicker or flame drift.
-- **Sturdy & Expandable:** Built with 4040 aluminum rails solid enough to handle accidental bumps and serve as a base for mounting future lab hardware.
+### Summary
+- **Flame Stability:** Isolated the burner zone from room drafts.
+- **Repeatable Tapering:** Cut down taper variation caused by flicker or flame drift.
+- **Expandable Frame:** Heavy enough to shrug off bumps and double as a mounting base for future hardware.
 
 ---
 
-# 4. Project Presentations & Documentation
+# Project Presentations & Documentation
 
-Slide decks covering the lab control GUI and optical fiber research:
-
-- 📊 **[`web-GUI-presentation.pptx`](./web-GUI-presentation.pptx)** – Presented to the lab group to introduce the web-based instrument control system, with most of the technical walkthrough demonstrated live using the actual GUI.
-- 📊 **[`TOFxWGM presentation.pptx`](./TOFxWGM%20presentation.pptx)** – An introductory 5-minute presentation covering Tapered Optical Fiber (TOF) fabrication and Whispering Gallery Mode (WGM) optical resonance research.
+- **[`web-GUI-presentation.pptx`](./web-GUI-presentation.pptx)** – Deck introducing the web-based control GUI to the lab group; most of the walkthrough was done live in the interface.
+- **[`TOFxWGM presentation.pptx`](./TOFxWGM%20presentation.pptx)** – 5-minute introductory talk covering Tapered Optical Fiber (TOF) fabrication and Whispering Gallery Mode (WGM) resonance.
